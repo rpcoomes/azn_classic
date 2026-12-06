@@ -1,0 +1,22 @@
+name: Classical
+type: theme
+base theme: stable9
+description: 'A Drupal 11 theme with selectable, year-inspired layout Twig templates.'
+core_version_requirement: ^11
+package: Custom
+php: 8.3
+
+libraries:
+  - classical/global
+
+regions:
+  header: Header
+  primary_menu: Primary menu
+  secondary_menu: Secondary menu
+  highlighted: Highlighted
+  breadcrumb: Breadcrumb
+  help: Help
+  content: Content
+  sidebar_first: Left sidebar
+  sidebar_second: Right sidebar
+  footer: Footer
