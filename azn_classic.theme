@@ -9,10 +9,11 @@ use Drupal\Core\Form\FormStateInterface;
  */
 function azn_classic_layouts(): array {
   return [
-    'classic' => t('Classic'),
-    'magazine' => t('Magazine'),
-    'sidebar_left' => t('Left sidebar'),
-    'fullwidth' => t('Full width'),
+    '1998' => t('1998'),
+    '1999' => t('1999'),
+    '2000' => t('2000'),
+    '2003' => t('2003'),
+    '2004' => t('2004'),
   ];
 }
 
@@ -31,7 +32,7 @@ function azn_classic_form_system_theme_settings_alter(array &$form, FormStateInt
     '#title' => t('Active layout'),
     '#description' => t('Changes the page, header, navigation, sidebar, and footer templates.'),
     '#options' => azn_classic_layouts(),
-    '#default_value' => theme_get_setting('layout') ?: 'classic',
+    '#default_value' => theme_get_setting('layout') ?: '1998',
   ];
 }
 
@@ -40,7 +41,7 @@ function azn_classic_form_system_theme_settings_alter(array &$form, FormStateInt
  */
 function azn_classic_preprocess_html(array &$variables): void {
   $layout = azn_classic_get_layout();
-  $variables['attributes']['class'][] = 'azn-layout-' . str_replace('_', '-', $layout);
+  $variables['attributes']['class'][] = 'azn-layout-' . $layout;
   $variables['#attached']['library'][] = 'azn_classic/layout_' . $layout;
 }
 
@@ -73,14 +74,13 @@ function azn_classic_theme_suggestions_region_alter(array &$suggestions, array $
  * Adds layout-specific block suggestions.
  */
 function azn_classic_theme_suggestions_block_alter(array &$suggestions, array $variables): void {
-  $layout = azn_classic_get_layout();
-  $suggestions[] = 'block__azn_layout__' . $layout;
+  $suggestions[] = 'block__azn_layout__' . azn_classic_get_layout();
 }
 
 /**
  * Returns a validated layout setting.
  */
 function azn_classic_get_layout(): string {
-  $layout = theme_get_setting('layout') ?: 'classic';
-  return array_key_exists($layout, azn_classic_layouts()) ? $layout : 'classic';
+  $layout = theme_get_setting('layout') ?: '1998';
+  return array_key_exists($layout, azn_classic_layouts()) ? $layout : '1998';
 }

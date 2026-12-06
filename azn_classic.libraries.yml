@@ -3,22 +3,27 @@ azn_classic:
     theme:
       css/base.css: {}
 
-layout_classic:
+layout_1998:
   css:
     theme:
-      css/layouts/classic.css: {}
+      css/layouts/1998.css: {}
 
-layout_magazine:
+layout_1999:
   css:
     theme:
-      css/layouts/magazine.css: {}
+      css/layouts/1999.css: {}
 
-layout_sidebar_left:
+layout_2000:
   css:
     theme:
-      css/layouts/sidebar-left.css: {}
+      css/layouts/2000.css: {}
 
-layout_fullwidth:
+layout_2003:
   css:
     theme:
-      css/layouts/fullwidth.css: {}
+      css/layouts/2003.css: {}
+
+layout_2004:
+  css:
+    theme:
+      css/layouts/2004.css: {}

@@ -1,7 +1,8 @@
-name: AZN Classic
+name: Classical
 type: theme
 base theme: stable9
-description: 'A Drupal 11 theme with selectable, layout-specific Twig templates.'ncore_version_requirement: ^11
+description: 'A Drupal 11 theme with selectable, year-inspired layout Twig templates.'
+core_version_requirement: ^11
 package: Custom
 php: 8.3
 
