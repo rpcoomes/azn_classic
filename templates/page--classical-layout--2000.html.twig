@@ -1,0 +1,19 @@
+{# 2000: portal-style three-column page with a prominent masthead. #}
+<div{{ attributes.addClass('layout-2000') }}>
+  <header class="masthead">
+    {{ page.header }}
+    <div class="site-branding">
+      {% if logo %}<a href="{{ front_page }}" rel="home"><img src="{{ logo }}" alt="{{ 'Home'|t }}"></a>{% endif %}
+      {% if site_name %}<a class="site-name" href="{{ front_page }}" rel="home">{{ site_name }}</a>{% endif %}
+      {% if site_slogan %}<p>{{ site_slogan }}</p>{% endif %}
+    </div>
+  </header>
+  <nav class="primary-nav" aria-label="{{ 'Primary navigation'|t }}">{{ page.primary_menu }}</nav>
+  {{ page.secondary_menu }}{{ page.highlighted }}{{ page.breadcrumb }}{{ page.help }}
+  <div class="portal-columns">
+    {% if page.sidebar_first %}<aside class="portal-left" role="complementary">{{ page.sidebar_first }}</aside>{% endif %}
+    <main id="main-content" class="portal-center" role="main">{{ page.content }}</main>
+    {% if page.sidebar_second %}<aside class="portal-right" role="complementary">{{ page.sidebar_second }}</aside>{% endif %}
+  </div>
+  <footer class="site-footer">{{ page.footer }}</footer>
+</div>

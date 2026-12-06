@@ -1,0 +1,4 @@
+/* Shared baseline for all Classical layout samples. */
+.layout-1998,.layout-1999,.layout-2000,.layout-2003,.layout-2004{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;line-height:1.5;min-height:100vh;padding:1rem}
+.layout-1998 *, .layout-1999 *, .layout-2000 *, .layout-2003 *, .layout-2004 *{box-sizing:inherit}
+.site-branding{align-items:center;display:flex;gap:1rem}.site-branding img{height:auto;max-width:100px}.site-name{font-size:1.75rem;font-weight:700}.primary-nav{padding:.75rem}.primary-nav ul{display:flex;flex-wrap:wrap;gap:1rem;list-style:none;margin:0;padding:0}.page-columns,.portal-columns,.content-shell{display:grid;gap:1rem;margin-block:1rem}.sidebar,.portal-left,.portal-right{padding:1rem}.site-footer{clear:both;margin-top:1rem;padding:1rem}.main-content{min-width:0}

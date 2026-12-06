@@ -1,0 +1,21 @@
+{# 2003: centered, fixed-width content with a horizontal masthead and nav. #}
+<div{{ attributes.addClass('layout-2003') }}>
+  <div class="site-shell">
+    <header class="masthead">
+      {{ page.header }}
+      <div class="site-branding">
+        {% if logo %}<a href="{{ front_page }}" rel="home"><img src="{{ logo }}" alt="{{ 'Home'|t }}"></a>{% endif %}
+        {% if site_name %}<a class="site-name" href="{{ front_page }}" rel="home">{{ site_name }}</a>{% endif %}
+        {% if site_slogan %}<p>{{ site_slogan }}</p>{% endif %}
+      </div>
+    </header>
+    <nav class="primary-nav" aria-label="{{ 'Primary navigation'|t }}">{{ page.primary_menu }}</nav>
+    {{ page.secondary_menu }}{{ page.highlighted }}{{ page.breadcrumb }}{{ page.help }}
+    <div class="page-columns">
+      <main id="main-content" class="main-content" role="main">{{ page.content }}</main>
+      {% if page.sidebar_first %}<aside class="sidebar sidebar-first" role="complementary">{{ page.sidebar_first }}</aside>{% endif %}
+      {% if page.sidebar_second %}<aside class="sidebar sidebar-second" role="complementary">{{ page.sidebar_second }}</aside>{% endif %}
+    </div>
+    <footer class="site-footer">{{ page.footer }}</footer>
+  </div>
+</div>
