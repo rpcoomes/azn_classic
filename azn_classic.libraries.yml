@@ -1,0 +1,24 @@
+azn_classic:
+  css:
+    theme:
+      css/base.css: {}
+
+layout_classic:
+  css:
+    theme:
+      css/layouts/classic.css: {}
+
+layout_magazine:
+  css:
+    theme:
+      css/layouts/magazine.css: {}
+
+layout_sidebar_left:
+  css:
+    theme:
+      css/layouts/sidebar-left.css: {}
+
+layout_fullwidth:
+  css:
+    theme:
+      css/layouts/fullwidth.css: {}

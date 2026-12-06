@@ -1,0 +1,86 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Allowed layout names.
+ */
+function azn_classic_layouts(): array {
+  return [
+    'classic' => t('Classic'),
+    'magazine' => t('Magazine'),
+    'sidebar_left' => t('Left sidebar'),
+    'fullwidth' => t('Full width'),
+  ];
+}
+
+/**
+ * Implements hook_form_system_theme_settings_alter().
+ */
+function azn_classic_form_system_theme_settings_alter(array &$form, FormStateInterface $form_state): void {
+  $form['azn_layout'] = [
+    '#type' => 'details',
+    '#title' => t('Site layout'),
+    '#open' => TRUE,
+  ];
+
+  $form['azn_layout']['layout'] = [
+    '#type' => 'radios',
+    '#title' => t('Active layout'),
+    '#description' => t('Changes the page, header, navigation, sidebar, and footer templates.'),
+    '#options' => azn_classic_layouts(),
+    '#default_value' => theme_get_setting('layout') ?: 'classic',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function azn_classic_preprocess_html(array &$variables): void {
+  $layout = azn_classic_get_layout();
+  $variables['attributes']['class'][] = 'azn-layout-' . str_replace('_', '-', $layout);
+  $variables['#attached']['library'][] = 'azn_classic/layout_' . $layout;
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function azn_classic_preprocess_page(array &$variables): void {
+  $variables['azn_layout'] = azn_classic_get_layout();
+}
+
+/**
+ * Adds layout-specific page suggestions.
+ */
+function azn_classic_theme_suggestions_page_alter(array &$suggestions, array $variables): void {
+  $suggestions[] = 'page__azn_layout__' . azn_classic_get_layout();
+}
+
+/**
+ * Adds layout-specific region suggestions.
+ */
+function azn_classic_theme_suggestions_region_alter(array &$suggestions, array $variables): void {
+  if (isset($variables['elements']['#region'])) {
+    $layout = azn_classic_get_layout();
+    $region = $variables['elements']['#region'];
+    $suggestions[] = 'region__azn_layout__' . $layout . '__' . $region;
+  }
+}
+
+/**
+ * Adds layout-specific block suggestions.
+ */
+function azn_classic_theme_suggestions_block_alter(array &$suggestions, array $variables): void {
+  $layout = azn_classic_get_layout();
+  $suggestions[] = 'block__azn_layout__' . $layout;
+}
+
+/**
+ * Returns a validated layout setting.
+ */
+function azn_classic_get_layout(): string {
+  $layout = theme_get_setting('layout') ?: 'classic';
+  return array_key_exists($layout, azn_classic_layouts()) ? $layout : 'classic';
+}
