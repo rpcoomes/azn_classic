@@ -1,0 +1,29 @@
+classical:
+  css:
+    theme:
+      css/base.css: {}
+
+layout_1998:
+  css:
+    theme:
+      css/layouts/1998.css: {}
+
+layout_1999:
+  css:
+    theme:
+      css/layouts/1999.css: {}
+
+layout_2000:
+  css:
+    theme:
+      css/layouts/2000.css: {}
+
+layout_2003:
+  css:
+    theme:
+      css/layouts/2003.css: {}
+
+layout_2004:
+  css:
+    theme:
+      css/layouts/2004.css: {}

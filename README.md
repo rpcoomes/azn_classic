@@ -4,9 +4,9 @@ Classical is a Drupal 11 custom theme with five selectable, year-inspired layout
 
 ## Installation
 
-1. Place this repository in `web/themes/custom/azn_classic`.
-2. Enable the theme: `drush theme:enable azn_classic`
-3. Set it as the default: `drush config:set system.theme default azn_classic`
+1. Place this repository in `web/themes/custom/classical`.
+2. Enable the theme: `drush theme:enable classical`
+3. Set it as the default: `drush config:set system.theme default classical`
 4. Clear caches: `drush cache:rebuild`
 5. Choose **Appearance > Classical settings > Site layout**.
 

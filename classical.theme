@@ -1,0 +1,86 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Allowed layout names.
+ */
+function classical_layouts(): array {
+  return [
+    '1998' => t('1998'),
+    '1999' => t('1999'),
+    '2000' => t('2000'),
+    '2003' => t('2003'),
+    '2004' => t('2004'),
+  ];
+}
+
+/**
+ * Implements hook_form_system_theme_settings_alter().
+ */
+function classical_form_system_theme_settings_alter(array &$form, FormStateInterface $form_state): void {
+  $form['classical_layout'] = [
+    '#type' => 'details',
+    '#title' => t('Site layout'),
+    '#open' => TRUE,
+  ];
+
+  $form['classical_layout']['layout'] = [
+    '#type' => 'radios',
+    '#title' => t('Active layout'),
+    '#description' => t('Changes the page, header, navigation, sidebar, and footer templates.'),
+    '#options' => classical_layouts(),
+    '#default_value' => theme_get_setting('layout') ?: '1998',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function classical_preprocess_html(array &$variables): void {
+  $layout = classical_get_layout();
+  $variables['attributes']['class'][] = 'classical-layout-' . $layout;
+  $variables['#attached']['library'][] = 'classical/layout_' . $layout;
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function classical_preprocess_page(array &$variables): void {
+  $variables['classical_layout'] = classical_get_layout();
+}
+
+/**
+ * Adds layout-specific page suggestions.
+ */
+function classical_theme_suggestions_page_alter(array &$suggestions, array $variables): void {
+  $suggestions[] = 'page__classical_layout__' . classical_get_layout();
+}
+
+/**
+ * Adds layout-specific region suggestions.
+ */
+function classical_theme_suggestions_region_alter(array &$suggestions, array $variables): void {
+  if (isset($variables['elements']['#region'])) {
+    $layout = classical_get_layout();
+    $region = $variables['elements']['#region'];
+    $suggestions[] = 'region__classical_layout__' . $layout . '__' . $region;
+  }
+}
+
+/**
+ * Adds layout-specific block suggestions.
+ */
+function classical_theme_suggestions_block_alter(array &$suggestions, array $variables): void {
+  $suggestions[] = 'block__classical_layout__' . classical_get_layout();
+}
+
+/**
+ * Returns a validated layout setting.
+ */
+function classical_get_layout(): string {
+  $layout = theme_get_setting('layout') ?: '1998';
+  return array_key_exists($layout, classical_layouts()) ? $layout : '1998';
+}
